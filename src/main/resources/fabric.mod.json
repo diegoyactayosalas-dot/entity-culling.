@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "fisuraswap",
+  "version": "1.0.0",
+  "name": "Entity Culling",
+  "description": "Al atacar con una espada, cambia automaticamente al mazo con Brecha y golpea con el.",
+  "authors": ["Tu nombre"],
+  "license": "MIT",
+  "icon": "assets/fisuraswap/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.maceswap.MaceSwapMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

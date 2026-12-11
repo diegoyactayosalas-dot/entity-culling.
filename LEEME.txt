@@ -1,0 +1,16 @@
+ENTITY CULLING (Fisura Swap) - Minecraft 1.21.11 - Fabric
+
+COMO GENERAR EL .JAR
+1. Instala Java 21 (JDK) y IntelliJ IDEA Community (gratis).
+2. Abre esta carpeta en IntelliJ y deja que Gradle importe (usa el Gradle 9.2.1 del wrapper).
+3. En la pestana de Gradle: Tasks > build > build.
+4. El .jar queda en build/libs/entity-culling-1.0.0.jar (NO uses el -sources.jar).
+
+COMO INSTALARLO
+1. Instala Fabric Loader para 1.21.11 (fabricmc.net/use).
+2. Descarga Fabric API 0.141.x para 1.21.11 (Modrinth o CurseForge).
+3. Pon entity-culling-1.0.0.jar y fabric-api en la carpeta mods.
+
+COMO USARLO
+Ten una espada y un mazo (mejor con Brecha) en la hotbar. Al golpear con la espada,
+cambia al mazo, pega y vuelve a la espada.
