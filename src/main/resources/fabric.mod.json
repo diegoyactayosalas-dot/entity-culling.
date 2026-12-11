@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "id": "fisuraswap",
+  "id": "Entity Culling",
   "version": "1.0.0",
   "name": "Entity Culling",
-  "description": "Al atacar con una espada, cambia automaticamente al mazo con Brecha y golpea con el.",
-  "authors": ["Tu nombre"],
+  "description": "This mod uses async path-tracing to hide  Titles/entities that are not visible.",
+  "authors": ["ukulib"],
   "license": "MIT",
-  "icon": "assets/fisuraswap/icon.png",
+  "icon": "assets/entity-culling/icon.png",
   "environment": "client",
   "entrypoints": {
-    "client": ["com.example.maceswap.MaceSwapMod"]
+    "client": ["com.example.Entity Culling.Entity Culling Mod"]
   },
   "depends": {
     "fabricloader": ">=0.18.1",
