@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "id": "Entity Culling",
+  "id": "fisuraswap",
   "version": "1.0.0",
   "name": "Entity Culling",
-  "description": "This mod uses async path-tracing to hide  Titles/entities that are not visible.",
-  "authors": ["ukulib"],
+  "description": "This mod uses async path-tracing to hide Titles/Entities that are not visible.",
+  "authors": ["7quek"],
   "license": "MIT",
-  "icon": "assets/entity-culling/icon.png",
+  "icon": "assets/fisuraswap/icon.png",
   "environment": "client",
   "entrypoints": {
-    "client": ["com.example.Entity Culling.Entity Culling Mod"]
+    "client": ["com.example.maceswap.MaceSwapMod"]
   },
   "depends": {
     "fabricloader": ">=0.18.1",
