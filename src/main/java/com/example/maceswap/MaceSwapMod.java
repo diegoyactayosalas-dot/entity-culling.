@@ -2,21 +2,16 @@ package com.example.maceswap;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
 import net.minecraft.component.type.ItemEnchantmentsComponent;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
 import net.minecraft.registry.tag.ItemTags;
-import net.minecraft.util.ActionResult;
+import net.minecraft.util.hit.EntityHitResult;
 
-/**
- * Mod de cliente (Fabric, Minecraft 1.21.11, mappings Yarn).
- * Si atacas a una entidad con una espada en la mano, cambia al mazo
- * de tu hotbar (prefiere el que tenga Brecha) justo antes del golpe.
- * Un par de ticks despues vuelve a la espada.
- */
 public class MaceSwapMod implements ClientModInitializer {
 
     private int slotToReturn = -1;
@@ -25,15 +20,21 @@ public class MaceSwapMod implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
 
-        AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            if (!world.isClient()) return ActionResult.PASS;
+        ClientPreAttackCallback.EVENT.register((client, player, clickCount) -> {
+            if (client.player == null || clickCount <= 0) return false;
+
+            if (!(client.crosshairTarget instanceof EntityHitResult)) return false;
 
             PlayerInventory inv = player.getInventory();
+            ItemStack inHand = player.getMainHandStack();
 
-            // Solo si tengo una espada en la mano
-            if (!player.getMainHandStack().isIn(ItemTags.SWORDS)) return ActionResult.PASS;
+            if (slotToReturn != -1 && inHand.isOf(Items.MACE)) {
+                ticksToReturn = 3;
+                return false;
+            }
 
-            // Buscar mazo en la hotbar: prioridad al que tenga Brecha (Breach)
+            if (!inHand.isIn(ItemTags.SWORDS)) return false;
+
             int breachSlot = -1;
             int anyMaceSlot = -1;
             for (int i = 0; i < 9; i++) {
@@ -51,16 +52,19 @@ public class MaceSwapMod implements ClientModInitializer {
             }
 
             int maceSlot = breachSlot != -1 ? breachSlot : anyMaceSlot;
-            if (maceSlot == -1) return ActionResult.PASS; // no hay mazo
+            if (maceSlot == -1) return false;
 
             slotToReturn = inv.getSelectedSlot();
-            ticksToReturn = 2;
+            ticksToReturn = 3;
             inv.setSelectedSlot(maceSlot);
 
-            return ActionResult.PASS; // el golpe sigue, ahora con el mazo
+            if (client.getNetworkHandler() != null) {
+                client.getNetworkHandler().sendPacket(new UpdateSelectedSlotC2SPacket(maceSlot));
+            }
+
+            return false;
         });
 
-        // Volver a la espada despues del golpe
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (slotToReturn == -1 || client.player == null) return;
             if (--ticksToReturn <= 0) {
